@@ -1,6 +1,6 @@
 # v0.1 clean snapshot audit
 
-Prepared 2026-11-28. Local release candidate; not published.
+Prepared 2026-11-28. Clean source snapshot, prepared for the v0.1 release.
 
 ## Included content
 
@@ -19,4 +19,4 @@ Only application HTML/CSS/JavaScript, the fictional example, unit tests, package
 
 ## Publication boundary
 
-Fresh local Git history uses a neutral contributor identity and has no remote configured. A distribution license has not been selected. Select and add the license before publishing. This report applies to the reviewed files; later changes require review.
+Fresh local Git history uses a neutral contributor identity and has no remote configured. The release uses the MIT license. This report applies to the reviewed files; later changes require review.

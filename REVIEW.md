@@ -2,7 +2,7 @@
 
 ## Scope
 
-Independent, read-only JSON snapshot viewer. No publication or deployment is included in this checkout. Review the interface and your own compatible data locally before choosing a license and publishing.
+Independent, read-only JSON snapshot viewer. No publication or deployment is included in this checkout. Review the interface and your own compatible data locally before publishing future changes.
 
 ## Automated checks
 

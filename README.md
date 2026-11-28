@@ -2,7 +2,22 @@
 
 A small, read-only browser viewer for project snapshots. Open a JSON file to explore project status, priority, ownership, progress, risk, due dates, blockers, and next actions.
 
-**v0.1 clean release candidate — not published.** A distribution license must be selected before publication.
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.1.0-brightgreen.svg)](https://github.com/webidabi-bot/project-snapshot-viewer/releases/tag/v0.1.0)
+
+![Project overview with fictional data](docs/screenshots/overview.png)
+
+A lightweight standalone tool for reviewing a recorded project portfolio without connecting to a project-management service. Everything runs in your browser; you bring the JSON.
+
+## Features
+
+- Local JSON loading with clear validation errors and safe recovery.
+- Search across project names, owners, and descriptions.
+- Combined status and priority filters with one-click reset.
+- Sortable columns, progress bars, and risk indicators.
+- Summary counts, status percentages, and average progress for the filtered view.
+- Keyboard-accessible project details with blockers and next actions.
+- Responsive layout with a horizontally scrollable table on small screens.
+- Fictional sample data included; no account or backend required.
 
 ## Run locally
 
@@ -83,3 +98,43 @@ npm audit
 ```
 
 See [REVIEW.md](REVIEW.md) for local review scope and checks.
+
+## Screenshots
+
+All screenshots use the bundled fictional example.
+
+### Project details
+
+![Read-only project details](docs/screenshots/details.png)
+
+### Mobile layout
+
+<img src="docs/screenshots/mobile.png" alt="Project Snapshot Viewer on a narrow screen" width="390">
+
+## Limits and troubleshooting
+
+- Open the app through the development or preview server; opening the HTML file directly is unsupported.
+- Use a modern browser with native HTML dialog and file APIs.
+- A snapshot is a recorded view, not a live connection. Refreshing the page restores the example.
+- If loading fails, check field names, allowed values, dates, and file limits above. The previous snapshot remains available.
+- Status, priority, and risk sort alphabetically rather than by severity. Missing due dates sort as empty strings.
+- Status percentages are rounded independently and can total 99 or 101.
+- No editing, export, merging, history, or automatic updates are included in v0.1.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `styles.css` | Interface and responsive styling |
+| `app.js` | File loading, table rendering, and interactions |
+| `snapshot.js` | Validation, filtering, sorting, and summaries |
+| `examples/demo.json` | Fictional example and format reference |
+| `tests/snapshot.test.js` | Data-flow regression tests |
+
+## Contributing
+
+Report reproducible bugs or propose focused changes through [GitHub issues](https://github.com/webidabi-bot/project-snapshot-viewer/issues). Use fictional or redacted data when sharing examples. Run the checks above before submitting a pull request.
+
+## License
+
+[MIT](LICENSE). Copyright 2026 Project Snapshot Viewer contributors.
