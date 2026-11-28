@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Snapshot Viewer — v0.1 review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>Project Snapshot Viewer <span class="version">v0.1 review</span></h1>
+                    <p class="subtitle">Read-only snapshots. Open your JSON locally; check the recorded date.</p>
+                </div>
+                <div class="header-right">
+                    <div class="last-updated">
+                        <span class="label">Last Updated:</span>
+                        <span id="lastUpdated" class="timestamp">--:-- --</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="snapshot-bar">
+                <h2 id="snapshotName">No snapshot loaded</h2>
+                <div class="file-actions">
+                    <button id="openSnapshot">Open JSON</button>
+                    <button id="loadExample">Load example</button>
+                    <input id="snapshotFile" type="file" accept=".json,application/json" hidden>
+                </div>
+            </div>
+            <p id="loadStatus" role="status" aria-live="polite"></p>
+            <p id="loadError" role="alert" hidden></p>
+        </header>
+
+        <!-- Controls & Filters -->
+        <section class="controls-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" aria-label="Search projects" placeholder="🔍 Search projects..." class="search-input">
+            </div>
+
+            <div class="filters-group">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="status" data-value="">
+                        All Status
+                    </button>
+                    <button class="filter-btn" data-filter="status" data-value="Complete">
+                        ✓ Complete
+                    </button>
+                    <button class="filter-btn" data-filter="status" data-value="In Progress">
+                        ▶ In Progress
+                    </button>
+                    <button class="filter-btn" data-filter="status" data-value="Planning">
+                        ○ Planning
+                    </button>
+                    <button class="filter-btn" data-filter="status" data-value="Blocked">
+                        ⚠ Blocked
+                    </button>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="priority" data-value="">
+                        All Priorities
+                    </button>
+                    <button class="filter-btn" data-filter="priority" data-value="Critical">
+                        Critical
+                    </button>
+                    <button class="filter-btn" data-filter="priority" data-value="High">
+                        High
+                    </button>
+                    <button class="filter-btn" data-filter="priority" data-value="Medium">
+                        Medium
+                    </button>
+                    <button class="filter-btn" data-filter="priority" data-value="Low">
+                        Low
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-label">Total Projects</div>
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-subtext">Matching current filters</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Complete</div>
+                <div class="stat-value stat-complete" id="statComplete">0</div>
+                <div class="stat-subtext" id="statCompletePercent">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">In Progress</div>
+                <div class="stat-value stat-progress" id="statInProgress">0</div>
+                <div class="stat-subtext" id="statInProgressPercent">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Planning</div>
+                <div class="stat-value stat-planning" id="statPlanning">0</div>
+                <div class="stat-subtext" id="statPlanningPercent">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Blocked</div>
+                <div class="stat-value stat-blocked" id="statBlocked">0</div>
+                <div class="stat-subtext" id="statBlockedPercent">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Avg Progress</div>
+                <div class="stat-value" id="statAvgProgress">0%</div>
+                <div class="stat-subtext">Simple mean of visible projects</div>
+            </div>
+        </section>
+
+        <!-- Projects Table -->
+        <section class="table-section">
+            <div class="table-wrapper">
+                <table class="projects-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" aria-sort="none" class="sortable" data-sort="name"><button class="sort-button" type="button">
+                                Project Name
+                                <span class="sort-icon">⇅</span>
+                            </button></th>
+                            <th scope="col" aria-sort="none" class="sortable" data-sort="status"><button class="sort-button" type="button">
+                                Status
+                                <span class="sort-icon">⇅</span>
+                            </button></th>
+                            <th scope="col" aria-sort="none" class="sortable" data-sort="priority"><button class="sort-button" type="button">
+                                Priority
+                                <span class="sort-icon">⇅</span>
+                            </button></th>
+                            <th scope="col" aria-sort="none" class="sortable" data-sort="owner"><button class="sort-button" type="button">
+                                Owner
+                                <span class="sort-icon">⇅</span>
+                            </button></th>
+                            <th scope="col" aria-sort="none" class="sortable" data-sort="progress"><button class="sort-button" type="button">
+                                Progress
+                                <span class="sort-icon">⇅</span>
+                            </button></th>
+                            <th scope="col" aria-sort="none" class="sortable" data-sort="risk"><button class="sort-button" type="button">
+                                Risk
+                                <span class="sort-icon">⇅</span>
+                            </button></th>
+                            <th scope="col" aria-sort="none" class="sortable" data-sort="dueDate"><button class="sort-button" type="button">
+                                Due Date
+                                <span class="sort-icon">⇅</span>
+                            </button></th>
+                        </tr>
+                    </thead>
+                    <tbody id="projectsTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <dialog id="projectModal" class="modal" aria-labelledby="detailTitle">
+
+        <div class="modal-content">
+            <button aria-label="Close project details" class="modal-close" id="modalCloseBtn">✕</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Project details populated by JavaScript -->
+            </div>
+        </div>
+    </dialog>
+
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

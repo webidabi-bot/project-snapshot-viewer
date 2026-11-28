@@ -1,0 +1,70 @@
+{
+  "lastUpdated": "2026-11-28T12:00:00Z",
+  "systemName": "Fictional Community Projects",
+  "projects": [
+    {
+      "name": "Community Garden",
+      "status": "In Progress",
+      "priority": "High",
+      "owner": "Garden Team",
+      "progress": 65,
+      "risk": "Low",
+      "dueDate": "2027-03-15",
+      "description": "A fictional shared garden planning project.",
+      "nextAction": "Review the planting plan"
+    },
+    {
+      "name": "Reading Club",
+      "status": "Complete",
+      "priority": "Low",
+      "owner": "Library Team",
+      "progress": 100,
+      "risk": "Clear",
+      "dueDate": "2026-11-20",
+      "description": "A fictional book discussion launch."
+    },
+    {
+      "name": "Weekend Workshop",
+      "status": "Planning",
+      "priority": "Medium",
+      "owner": "Events Team",
+      "progress": 10,
+      "risk": "Medium",
+      "dueDate": "2027-02-06",
+      "description": "A fictional introductory craft workshop.",
+      "nextAction": "Choose materials"
+    },
+    {
+      "name": "Trail Map",
+      "status": "Blocked",
+      "priority": "Critical",
+      "owner": "Mapping Team",
+      "progress": 40,
+      "risk": "High",
+      "dueDate": null,
+      "blocker": "Waiting for sample route approval",
+      "nextAction": "Review route options",
+      "description": "A fictional walking-route map."
+    },
+    {
+      "name": "Welcome Pack",
+      "status": "In Progress",
+      "priority": "Medium",
+      "owner": "Design Team",
+      "progress": 50,
+      "risk": "Clear",
+      "dueDate": "2027-01-10",
+      "description": "A fictional newcomer information booklet."
+    },
+    {
+      "name": "Repair Caf\u00e9",
+      "status": "Planning",
+      "priority": "High",
+      "owner": "Volunteer Team",
+      "progress": 5,
+      "risk": "Critical",
+      "description": "A fictional neighbourhood repair event.",
+      "blocker": "A sample venue is needed"
+    }
+  ]
+}
