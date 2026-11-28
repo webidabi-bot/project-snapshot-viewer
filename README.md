@@ -8,6 +8,12 @@ A small, read-only browser viewer for project snapshots. Open a JSON file to exp
 
 A lightweight standalone tool for reviewing a recorded project portfolio without connecting to a project-management service. Everything runs in your browser; you bring the JSON.
 
+## Live demo
+
+**[Try Project Snapshot Viewer in your browser](https://webidabi-bot.github.io/project-snapshot-viewer/)**
+
+Start with the fictional example, or choose **Open JSON** to inspect your own snapshot. Selected files stay in your browser memory and are not uploaded. No installation or account is required.
+
 ## Features
 
 - Local JSON loading with clear validation errors and safe recovery.
@@ -138,3 +144,7 @@ Report reproducible bugs or propose focused changes through [GitHub issues](http
 ## License
 
 [MIT](LICENSE). Copyright 2026 Project Snapshot Viewer contributors.
+
+## Hosting
+
+GitHub Pages builds and deploys the app automatically from `main` after tests pass. The workflow publishes only `dist/`. Relative asset paths support hosting under a repository subpath.
