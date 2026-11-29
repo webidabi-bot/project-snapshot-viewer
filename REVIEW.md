@@ -2,7 +2,7 @@
 
 ## Scope
 
-Independent, read-only JSON snapshot viewer. No publication or deployment is included in this checkout. Review the interface and your own compatible data locally before publishing future changes.
+Independent, read-only JSON snapshot viewer. This document records the v0.1 review scope; review future changes against the same checks.
 
 ## Automated checks
 

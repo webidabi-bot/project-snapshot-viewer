@@ -4,6 +4,8 @@ A small, read-only browser viewer for project snapshots. Open a JSON file to exp
 
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.1.0-brightgreen.svg)](https://github.com/webidabi-bot/project-snapshot-viewer/releases/tag/v0.1.0)
 
+**[Try the browser demo](https://webidabi-bot.github.io/project-snapshot-viewer/)** · [Download v0.1.0](https://github.com/webidabi-bot/project-snapshot-viewer/releases/tag/v0.1.0) · [Report an issue](https://github.com/webidabi-bot/project-snapshot-viewer/issues)
+
 ![Project overview with fictional data](docs/screenshots/overview.png)
 
 A lightweight standalone tool for reviewing a recorded project portfolio without connecting to a project-management service. Everything runs in your browser; you bring the JSON.
