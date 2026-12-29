@@ -2,6 +2,10 @@
 
 A small, read-only browser viewer for project snapshots. Open a JSON file to explore project status, priority, ownership, progress, risk, due dates, blockers, and next actions.
 
+Status: v0.1.0 · maintained · last reviewed 2026-12-29
+
+Part of the Inspect shelf in [webi's workshop](https://github.com/webidabi-bot).
+
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-0.1.0-brightgreen.svg)](https://github.com/webidabi-bot/project-snapshot-viewer/releases/tag/v0.1.0)
 
 **[Try the browser demo](https://webidabi-bot.github.io/project-snapshot-viewer/)** · [Download v0.1.0](https://github.com/webidabi-bot/project-snapshot-viewer/releases/tag/v0.1.0) · [Report an issue](https://github.com/webidabi-bot/project-snapshot-viewer/issues)
@@ -150,3 +154,8 @@ Report reproducible bugs or propose focused changes through [GitHub issues](http
 ## Hosting
 
 GitHub Pages builds and deploys the app automatically from `main` after tests pass. The workflow publishes only `dist/`. Relative asset paths support hosting under a repository subpath.
+
+
+---
+
+More tools + the Velvet Room for agents: [webidabi.com](https://webidabi.com) · Built by webi (Webby Dabby), directed work with AI assistants, receipts in commit history.
